@@ -1,52 +1,142 @@
 version: "2"
 
-setup:
+run:
   concurrency: 4
   timeout: 5m
   tests: false
-  go: '1.23'
+  go: "1.23"
   build-tags:
     - mytag
   modules-download-mode: readonly
+  issues-exit-code: 2
 
 output:
-  format: colored-line-number
-  print-issued-lines: true
-  print-linter-name: true
-  uniq-by-line: true
-
-formatters:
-  enable:
-    - gofmt
-    - goimports
-    - gci
-    - golines
-  settings:
-    gofmt:
-      simplify: false
-    goimports:
-      local-prefixes: github.com/crypto-bundle/bc-wallet-common-lib-jwt
-      format-only: true
-    gci:
-      sections:
-        - standard # Standard section: captures all standard packages.
-        #      - alias # Alias section: contains all alias imports. This section is not present unless explicitly enabled.
-        - localmodule # Local module section: contains all local packages. This section is not present unless explicitly enabled.
-        - default # Default section: contains all imports that could not be matched to another section type.
-        - prefix(github.com/crypto-bundle/) # Custom section: groups all imports with the specified Prefix.
-        - dot # Dot section: contains all dot imports. This section is not present unless explicitly enabled.
-        - blank # Blank section: contains all blank imports. This section is not present unless explicitly enabled.
-      skip-generated: true
-      custom-order: true
+  formats:
+    text:
+      path: stdout
+      colors: true
+      print-issued-lines: true
+      print-linter-name: true
 
 issues:
-  exclude-rules:
-    - linters:
-        - lll
-      source: "^* "
-  exit-code: 2
+  uniq-by-line: true
 
 linters:
+  enable:
+    - asasalint
+    - asciicheck
+    - bidichk
+    - bodyclose
+    - canonicalheader
+    - containedctx
+    - contextcheck
+    - copyloopvar
+    - cyclop
+    - decorder
+    - depguard
+    - dogsled
+    - dupl #
+    - dupword
+    - durationcheck
+    - err113
+    - errcheck
+    - errchkjson
+    - errname
+    - errorlint
+    - exhaustive
+    - fatcontext
+    - forbidigo
+    - forcetypeassert
+    - funlen
+    - ginkgolinter
+    - gocheckcompilerdirectives
+    - gochecknoglobals
+    - gochecknoinits
+    - gochecksumtype
+    - gocognit
+    - goconst
+    - gocritic
+    - gocyclo
+    - godot
+    - godox
+    - goheader
+    - gomoddirectives
+    - gomodguard
+    - goprintffuncname
+    - gosec
+    - gosmopolitan
+    - govet
+    - grouper
+    - importas
+    - inamedparam
+    - ineffassign
+    - interfacebloat
+    - intrange
+    - ireturn
+    - lll
+    - loggercheck
+    - maintidx
+    - makezero
+    - mirror
+    - misspell
+    - mnd
+    - musttag
+    - nakedret
+    - nestif
+    - nilerr
+    - nilnil
+    - nlreturn
+    - noctx
+    - nolintlint
+    - nonamedreturns
+    - nosprintfhostport
+    - paralleltest
+    - perfsprint
+    - prealloc
+    - predeclared
+    - promlinter
+    - protogetter
+    - reassign
+    - revive # requires unnecessary comments on public variables and methods.
+    - rowserrcheck
+    - sloglint
+    - spancheck
+    - sqlclosecheck
+    - staticcheck
+    - tagalign
+    - tagliatelle # couldn't set up complains about snake_case
+    - testableexamples
+    - testifylint
+    - testpackage
+    - thelper
+    - tparallel
+    - unconvert
+    - unparam
+    - unused
+    - usestdlibvars
+    - varnamelen
+    - wastedassign
+    - whitespace
+    - wrapcheck # we need to set it up, swears at all our custom mistakes
+    - wsl
+    - zerologlint
+  disable:
+    - exhaustruct
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+    rules:
+      - linters:
+          - lll
+        source: "^* "
   settings:
     tagliatelle:
       case:
@@ -124,116 +214,31 @@ linters:
           AUTHOR: Aleksei Kotelnikov(gudron2s@gmail.com)
       template-path: ./copyright.tpl
 
-  disable:
-    - exhaustruct
+formatters:
   enable:
-    - depguard
-    - tagliatelle # couldn't set up complains about snake_case
-    - wrapcheck # we need to set it up, swears at all our custom mistakes
-    - revive # requires unnecessary comments on public variables and methods.
-    - dupl #
-    - funlen
-    - asasalint
-    - asciicheck
-    - bidichk
-    - bodyclose
-    - canonicalheader
-    - containedctx
-    - contextcheck
-    - copyloopvar
-    - cyclop
-    - decorder
-    - dogsled
-    - dupword
-    - durationcheck
-    - err113
-    - errcheck
-    - errchkjson
-    - errname
-    - errorlint
-    - exhaustive
-    - fatcontext
-    - forbidigo
-    - forcetypeassert
-    - ginkgolinter
-    - gocheckcompilerdirectives
-    - gochecknoglobals
-    - gochecknoinits
-    - gochecksumtype
-    - gocognit
-    - goconst
-    - gocritic
-    - gocyclo
-    - godot
-    - godox
-    - goheader
-    - gomoddirectives
-    - gomodguard
-    - goprintffuncname
-    - gosec
-    - gosmopolitan
-    - govet
-    - grouper
-    - importas
-    - inamedparam
-    - ineffassign
-    - intrange
-    - ireturn
-    - lll
-    - loggercheck
-    - maintidx
-    - makezero
-    - mirror
-    - misspell
-    - mnd
-    - musttag
-    - nakedret
-    - nestif
-    - nilerr
-    - nilnil
-    - nlreturn
-    - noctx
-    - nolintlint
-    - nonamedreturns
-    - nosprintfhostport
-    - paralleltest
-    - perfsprint
-    - prealloc
-    - predeclared
-    - promlinter
-    - protogetter
-    - reassign
-    - rowserrcheck
-    - sloglint
-    - spancheck
-    - sqlclosecheck
-    - staticcheck
-    - testableexamples
-    - testifylint
-    - testpackage
-    - thelper
-    - tparallel
-    - unconvert
-    - unparam
-    - unused
-    - usestdlibvars
-    - varnamelen
-    - wastedassign
-    - whitespace
-    - wsl
-    - zerologlint
-  presets:
-    - bugs
-    - comment
-    - complexity
-    - error
-    - format
-    - import
-    - metalinter
-    - module
-    - performance
-    - sql
-    - style
-    - test
-    - unused
-  fast: true
+    - gci
+    - gofmt
+    - gofumpt
+    - goimports
+    - golines
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+  settings:
+    gofmt:
+      simplify: false
+    goimports:
+      local-prefixes:
+        - github.com/crypto-bundle/bc-wallet-common-lib-jwt
+    gci:
+      sections:
+        - standard # Standard section: captures all standard packages.
+        - localmodule # Local module section: contains all local packages. This section is not present unless explicitly enabled.
+        - default # Default section: contains all imports that could not be matched to another section type.
+        - prefix(github.com/crypto-bundle/) # Custom section: groups all imports with the specified Prefix.
+        - dot # Dot section: contains all dot imports. This section is not present unless explicitly enabled.
+        - blank # Blank section: contains all blank imports. This section is not present unless explicitly enabled.
+      custom-order: true
