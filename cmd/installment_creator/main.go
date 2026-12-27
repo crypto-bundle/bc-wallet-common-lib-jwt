@@ -1,6 +1,6 @@
 // MIT NON-AI License
 //
-// Copyright (c) 2022-2025 Aleksei Kotelnikov(gudron2s@gmail.com)
+// Copyright (c) 2022-2026 Aleksei Kotelnikov(gudron2s@gmail.com)
 //
 // Permission is hereby granted, free of charge, to any person obtaining a copy of the software and associated
 // documentation files (the "Software"),to deal in the Software without restriction, including without limitation
@@ -183,12 +183,14 @@ func main() {
 	}
 
 	tokenDecode := jwttool.NewJWTDecoder(mockerrors.NewMockErrFormatter())
+
 	_, claimValuesData, err := tokenDecode.DecodeToken(token)
 	if err != nil {
 		log.Fatalf("unable to get data from JWT token by JWTDecoder. Error:  %v ", err.Error())
 	}
 
 	fullTokenInfoCaseTwo := installmentTokenInfo{}
+
 	err = claimValuesData.ScanToStruct(&fullTokenInfoCaseTwo)
 	if err != nil {
 		log.Fatalf("unable to scan data from JWT token to struct. Error: %v ", err.Error())
