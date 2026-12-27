@@ -4,7 +4,7 @@ run:
   concurrency: 4
   timeout: 5m
   tests: false
-  go: "1.23"
+  go: "1.27"
   build-tags:
     - mytag
   modules-download-mode: readonly
